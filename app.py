@@ -113,7 +113,7 @@ if prompt := st.chat_input("Pass a question across the counter, dude..."):
     with st.chat_message("assistant", avatar="🌿"):
         with st.spinner("Checking the blacklight archives..."):
             response = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash-lite",
                 contents=formatted_history,
                 config=types.GenerateContentConfig(
                     system_instruction=SYSTEM_PROMPT,
