@@ -2,10 +2,66 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
-st.set_page_config(page_title="ChatCBD", page_icon="🏄‍♂️")
+st.set_page_config(page_title="ChatCBD | Cosmic Dispensary", page_icon="☮️")
 
-st.title("🏄‍♂️🌿 ChatCBD")
-st.caption("Yo, welcome to ChatCBD! Kick back, grab a board, and ask me anything about strains, terpenes, CBD, or THC, dude.")
+# Classic 70s Headshop / Blacklight Poster CSS
+st.markdown("""
+<style>
+@import url('https://googleapis.com');
+
+/* Subtle blacklight radial glow background */
+.stApp {
+    background: radial-gradient(circle at top, #2B104A 0%, #12081D 60%, #09040F 100%);
+}
+
+/* Groovy retro title */
+h1 {
+    font-family: 'Bungee Shade', cursive !important;
+    background: linear-gradient(90deg, #FF5E00, #FFD500, #39FF14, #00F0FF, #FF00AA);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    letter-spacing: 2px;
+    padding-bottom: 10px;
+}
+
+/* Subtitle / caption styling */
+.stCaption {
+    font-family: 'Courier Prime', monospace !important;
+    color: #FFB347 !important;
+    text-align: center;
+    font-size: 1rem !important;
+}
+
+/* Neon-bordered chat bubbles */
+[data-testid="stChatMessage"] {
+    background-color: rgba(31, 14, 51, 0.85);
+    border: 1px solid #8A2BE2;
+    border-radius: 16px;
+    box-shadow: 0 0 12px rgba(138, 43, 226, 0.35);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+
+/* Warm typewriter font for chat text */
+[data-testid="stChatMessage"] p {
+    font-family: 'Courier Prime', monospace !important;
+    color: #F5E6CA;
+    font-size: 1.02rem;
+}
+
+/* Glowing chat input box */
+[data-testid="stChatInput"] textarea {
+    font-family: 'Courier Prime', monospace !important;
+    border: 2px solid #39FF14 !important;
+    background-color: #1A0B2E !important;
+    color: #F5E6CA !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+st.title("☮️ ChatCBD 🌿")
+st.caption("✨ Step behind the beaded curtain, man. Ask about strains, terpenes, CBD, or THC ✨")
 
 # Connect to Gemini using Streamlit Secrets
 client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
@@ -35,18 +91,18 @@ Rules:
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Display previous chat messages
+# Display previous chat messages with custom avatars
 for msg in st.session_state.messages:
-    with st.chat_message(msg["role"]):
+    avatar = "🕶️" if msg["role"] == "user" else "🌿"
+    with st.chat_message(msg["role"], avatar=avatar):
         st.markdown(msg["content"])
 
 # Handle new user input
-if prompt := st.chat_input("Ask ChatCBD about strains, terpenes, CBD, or THC..."):
+if prompt := st.chat_input("Pass a question across the counter, dude..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar="🕶️"):
         st.markdown(prompt)
 
-    # Format conversation history for Gemini
     formatted_history = []
     for m in st.session_state.messages:
         role = "user" if m["role"] == "user" else "model"
@@ -54,9 +110,8 @@ if prompt := st.chat_input("Ask ChatCBD about strains, terpenes, CBD, or THC..."
             types.Content(role=role, parts=[types.Part.from_text(text=m["content"])])
         )
 
-    # Generate response
-    with st.chat_message("assistant"):
-        with st.spinner("Catching a wave of wisdom..."):
+    with st.chat_message("assistant", avatar="🌿"):
+        with st.spinner("Checking the blacklight archives..."):
             response = client.models.generate_content(
                 model="gemini-2.5-flash",
                 contents=formatted_history,
