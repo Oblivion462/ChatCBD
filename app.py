@@ -9,6 +9,13 @@ st.markdown("""
 <style>
 @import url('https://googleapis.com');
 
+with st.sidebar:
+    user_location = st.text_input(
+        "Your City or ZIP Code",
+        placeholder="e.g., Denver, CO or 80202"
+    )
+
+
 /* Subtle blacklight radial glow background */
 .stApp {
     background: radial-gradient(circle at top, #2B104A 0%, #12081D 60%, #09040F 100%);
