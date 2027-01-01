@@ -109,6 +109,19 @@ if prompt := st.chat_input("Pass a question across the counter, dude..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user", avatar="🕶️"):
         st.markdown(prompt)
+        if prompt := st.chat_input("Ask about strains..."):
+    # Show the user's original message in the chat UI
+    with st.chat_message("user"):
+        st.markdown(prompt)
+
+    # Attach their location behind the scenes so Gemini searches locally
+    search_prompt = (
+        f"{prompt} (Search near: {user_location})" if user_location else prompt
+    )
+
+    # Send `search_prompt` to Gemini with GoogleSearch() enabled
+    response = st.session_state.chat.send_message(search_prompt)
+
 
     formatted_history = []
     for m in st.session_state.messages:
