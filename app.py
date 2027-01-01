@@ -1,6 +1,7 @@
 import streamlit as st
 from google import genai
 from google.genai import types
+from streamlit_geolocation import streamlit_geolocation
 
 st.set_page_config(page_title="ChatCBD | Cosmic Dispensary", page_icon="☮️")
 
@@ -8,6 +9,7 @@ st.set_page_config(page_title="ChatCBD | Cosmic Dispensary", page_icon="☮️")
 st.markdown("""
 <style>
 @import url('https://googleapis.com');
+
 
 /* Subtle blacklight radial glow background */
 .stApp {
