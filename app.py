@@ -9,13 +9,6 @@ st.markdown("""
 <style>
 @import url('https://googleapis.com');
 
-with st.sidebar:
-    user_location = st.text_input(
-        "Your City or ZIP Code",
-        placeholder="e.g., Denver, CO or 80202"
-    )
-
-
 /* Subtle blacklight radial glow background */
 .stApp {
     background: radial-gradient(circle at top, #2B104A 0%, #12081D 60%, #09040F 100%);
@@ -109,19 +102,6 @@ if prompt := st.chat_input("Pass a question across the counter, dude..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user", avatar="🕶️"):
         st.markdown(prompt)
-        if prompt := st.chat_input("Ask about strains..."):
-    # Show the user's original message in the chat UI
-    with st.chat_message("user"):
-        st.markdown(prompt)
-
-    # Attach their location behind the scenes so Gemini searches locally
-    search_prompt = (
-        f"{prompt} (Search near: {user_location})" if user_location else prompt
-    )
-
-    # Send `search_prompt` to Gemini with GoogleSearch() enabled
-    response = st.session_state.chat.send_message(search_prompt)
-
 
     formatted_history = []
     for m in st.session_state.messages:
