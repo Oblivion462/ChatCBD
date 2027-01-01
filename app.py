@@ -65,6 +65,21 @@ h1 {
 st.title("☮️ ChatCBD 🌿")
 st.caption("✨ Step behind the beaded curtain, man. Ask about strains, terpenes, CBD, or THC ✨")
 
+with st.sidebar:
+    st.subheader("📍 Local Dispensary Finder")
+    st.caption("Share your spot so ChatCBD can scope out local menus & websites:")
+    geo = streamlit_geolocation()
+    manual_loc = st.text_input("Or enter City / ZIP:", placeholder="e.g., Attleboro, MA")
+
+    if geo and geo.get("latitude"):
+        user_location = f"Latitude: {geo['latitude']}, Longitude: {geo['longitude']}"
+        st.success("Location locked in, dude! 🤙")
+    elif manual_loc:
+        user_location = manual_loc
+    else:
+        user_location = "Unknown (ask the user for their city or ZIP if they want local dispensaries)"
+
+
 # Connect to Gemini using Streamlit Secrets
 client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
@@ -87,6 +102,8 @@ Rules:
   ChatCBD, so I really only ride the wave when it comes to cannabis and hemp!").
 - Do not provide formal medical diagnoses or prescriptions; remind users in character to 
   check in with a real doctor or healthcare pro for medical advice.
+- When the user asks about nearby dispensaries, local menus, stock, or deals, use your Google Search and Google Maps tools to find dispensaries near their location, search those dispensaries' official websites for current menus/strains/prices, and provide clickable markdown links.
+  
 """
 
 # Initialize chat history
